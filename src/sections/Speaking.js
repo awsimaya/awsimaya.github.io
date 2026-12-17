@@ -107,6 +107,7 @@ const ListBlock = styled.div`
 `;
 
 const engagements = [
+  { href: 'https://www.youtube.com/watch?v=2qVgg-1VBAg', title: 'Wrong, Not Broken: Why your observability should know the difference', meta: 'AWS re:Invent 2026', meta2: 'Las Vegas, NV' },
   { href: 'https://www.linkedin.com/posts/imaya_had-a-blast-at-renderatl-render-atlanta-activity-7493991472753594369-bnzO/', title: 'Observability in the AI Era', meta: 'RenderATL 2026', meta2: 'Atlanta, GA' },
   { href: 'https://www.linkedin.com/posts/imaya_observability-awssummit-aws-activity-7479163067075964929-xhxc', title: 'Intelligent Observability: From Complexity to Clarity', meta: 'AWS Summit 2026', meta2: 'Washington, D.C.' },
   { href: 'https://www.youtube.com/watch?v=Z-eo1FMhksg', title: 'Behind the scenes: How AWS drives operational excellence & reliability', meta: 'AWS re:Invent 2025', meta2: 'Las Vegas, NV' },

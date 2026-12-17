@@ -671,7 +671,7 @@ const Resume = () => {
           </PubItem>
           <PubItem>
             <PubBullet>·</PubBullet>
-            <PubText><strong>Keynote &amp; Conference Speaker:</strong> AWS re:Invent (2018–2025), KubeCon, SLOConf, DeveloperCon, Customer Executive Briefings</PubText>
+            <PubText><strong>Keynote &amp; Conference Speaker:</strong> AWS re:Invent (2018–2026), KubeCon, SLOConf, DeveloperCon, Customer Executive Briefings</PubText>
           </PubItem>
           <PubItem>
             <PubBullet>·</PubBullet>
