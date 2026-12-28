@@ -74,11 +74,15 @@ Both `start` and `build` set `NODE_OPTIONS=--openssl-legacy-provider` in
 version predates modern Node's default OpenSSL provider. Don't remove that
 flag without testing a build.
 
-**Node/npm may not be preinstalled** on a fresh machine. Installing it
-(e.g. `sudo pacman -S nodejs npm` on Arch-based systems) needs a real
+**Node/npm may not be preinstalled** on a fresh machine. The owner's
+machine runs Zorin OS (Ubuntu-based), so the install is
+`sudo apt install nodejs npm` — not `pacman`. That needs a real
 interactive terminal for the sudo password — it cannot be done from a
 sandboxed/non-interactive agent shell. Ask the human to run it if `node`/
-`npm` aren't found.
+`npm` aren't found. Without sudo, a portable Node 16 (matching CI) also
+works: download `node-v16.20.2-linux-x64.tar.xz` from nodejs.org into a
+temp dir and put its `bin/` on `PATH`. If `npm install` rewrites
+`package-lock.json` as a side effect, revert it rather than committing it.
 
 **`npm start`'s dev server can be unreliable when launched from an
 automated/sandboxed shell** — in that environment, backgrounding it (`&`,
@@ -111,10 +115,12 @@ actually still alive.
 - The repo's remote is `https://github.com/awsimaya/awsimaya.github.io.git`.
   A fresh clone/checkout has no git identity configured — set it with
   `git config --local user.name`/`user.email` (local, not `--global`)
-  before committing. Likewise there are no stored push credentials on a
-  fresh machine; pushing needs either the human's own authenticated
-  terminal, or a short-lived token supplied just for that push (never put
-  a token in `git remote set-url` or any committed file).
+  before committing. Push credentials come from the GitHub CLI: the human
+  runs `gh auth login` + `gh auth setup-git` once in their own terminal
+  (it's interactive, so an agent can't do it), after which `git push` and
+  `gh run watch` work from the agent shell. If `gh auth status` shows no
+  login, ask the human to set it up — never ask for a token in chat, and
+  never put one in `git remote set-url` or any committed file.
 
 ## Content ownership
 
