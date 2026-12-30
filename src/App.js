@@ -7,11 +7,18 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Resume from './pages/Resume';
-import './App.css';
+import AllTalks from './pages/AllTalks';
+
+const NAME = 'Imaya Kumar Jagannathan';
+const titles = {
+  '/resume': `Résumé | ${NAME}`,
+  '/speaking': `Talks and articles | ${NAME}`,
+};
 
 function ScrollToTopOrHash() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    document.title = titles[pathname] || `${NAME} | Solutions architecture leader`;
     ReactGA.send({ hitType: 'pageview', page: pathname + hash });
     if (hash) {
       const el = document.getElementById(hash.slice(1));
@@ -46,6 +53,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/resume" element={<Resume />} />
+              <Route path="/speaking" element={<AllTalks />} />
             </Routes>
           </MainContent>
           <Footer />

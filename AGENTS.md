@@ -6,24 +6,32 @@ Imaya Kumar Jagannathan, hosted at **imayakumar.com** (custom domain via
 
 ## What this site is
 
-A single scrolling home page plus one separate page:
+A professional site that presents the owner as a **solutions architecture
+leader for cloud and AI observability**.
 
-- `/` — one long page: Hero → About (impact stats) → Work (open source) →
-  Speaking → Writing (articles/press) → Book → Recognition. Navigated via a
-  sticky top nav with in-page anchor links (`#about`, `#work`, `#speaking`,
-  `#writing`, `#book`, `#recognition`).
-- `/resume` — a separate, printable resume page (own route, own "Download
-  PDF" button that calls `window.print()`).
+- `/` — Hero (with an at-a-glance row) → Leadership → Work (case studies) →
+  Experience (career drawn as a trace timeline, then top awards) → Speaking
+  (selected talks, book, show) → contact footer. Nav anchors:
+  `#leadership`, `#work`, `#experience`, `#speaking`, `#contact`. The ids
+  `about`, `recognition`, `writing` and `book` keep old links working.
+- `/speaking` — every talk, webinar, article and video.
+- `/resume` — printable resume. **Must print to two US Letter pages**; check
+  after any content change.
 
-This was a deliberate design decision (2026): the site used to be four
-routes (Home / Activities / Books / Resume). It was consolidated into one
-page + Resume because the owner wanted something simpler to browse. **Two
-things to preserve if you touch this again:**
-1. Keep it a single page (don't reintroduce separate routes for
-   Work/Speaking/etc.) unless the owner explicitly asks to split it up again.
-2. Keep content complete — the owner explicitly chose to keep every
-   speaking engagement / article / press mention fully listed rather than
-   trimmed or collapsed. Don't quietly cut list items when editing a section.
+Content rules:
+1. The home page shows a selection. The full lists live on `/speaking`; don't
+   cut entries there. If a page is gone, drop the `href` and keep the entry.
+2. Keep claims consistent between the home page and resume, and state scope
+   exactly. AWS roles: Senior SA (2018–2021), Principal Specialist SA
+   (2021–2023), Senior Manager with a team of 8 (2023–April 2026, past
+   tense), Principal Observability Customer Success Specialist (April
+   2026–present). They were a founding member of the 1,500+ person technical
+   community and did not lead it. At Bisk, 26 reports (5 architects, 1
+   manager, 20 developers) plus 33 dotted-line; "core team member" on launches, not
+   "led".
+3. AI claims rest on the current AWS role (agentic observability projects, an
+   agentic delivery assistant). Don't go beyond that, name the customers, or
+   add results the owner hasn't given.
 
 ## Stack
 
@@ -35,31 +43,26 @@ things to preserve if you touch this again:**
 
 ## Structure
 
-- `src/pages/Home.js` — composes the section components in order. Add a new
-  section here (and to `src/components/Navbar.js`'s `sections` array) if
-  you add a new top-level section.
-- `src/pages/Resume.js` — the resume page, self-contained, has its own
-  print stylesheet (`@media print`).
-- `src/sections/*.js` — one file per home-page section (`Hero`, `About`,
-  `Work`, `Speaking`, `Writing`, `Book`, `Recognition`). **Content arrays
-  (speaking engagements, articles, press mentions, chapters, awards, etc.)
-  live inline in these files** — that's where to add/edit/remove an entry,
-  not in a separate data file.
-- `src/components/` — shared UI: `Navbar`, `Footer`, `SectionHeading`
-  (eyebrow + title, used by every section), `LinkCard` (the flat
-  title/meta/description card used for speaking engagements, webinars,
-  videos, articles).
-- `src/theme.js` — design tokens (colors, radii, spacing, breakpoints).
+- `src/pages/` — `Home` (section order), `AllTalks` (`/speaking`), `Resume`
+  (self-contained, with its own print styles).
+- `src/sections/*.js` — one file per home-page section, with its content
+  inline.
+- `src/data/talks.js` — all talks, webinars, articles and videos, newest
+  first. Home page picks are at the top of `src/sections/Speaking.js`;
+  featured talks need a thumbnail at `public/images/talks/<YouTube id>.jpg`.
+- `src/data/profile.js` — email, LinkedIn and book links.
+- `src/components/` — `Navbar`, `Footer` (contact), `CompactList` (links
+  grouped by year), `ui.js` (shared section, heading, text, link, button).
+- `src/theme.js` — colors. `public/images/share.png` is the link preview.
+- A new route also needs a `cp` line in `.github/workflows/deploy.yml`, so
+  GitHub Pages serves it directly.
 
 ## Visual style
 
-Deliberately flat and quiet: white/`bandBackground` surfaces, thin
-borders, one primary accent (`accentBlue`), `accentOrange` reserved only
-for the book's "Buy on Amazon" CTA. No gradients, no glass-blur, no
-floating/pulsing animations, no per-category color-tinted cards — an
-earlier version of the site had all of that and it was intentionally
-stripped out for a calmer, easier-to-scan design. Don't add it back without
-the owner asking.
+White and pale steel bands, navy text, cobalt for links and buttons, and
+IBM Plex Sans throughout. Amber marks the current job in the timeline and
+keyboard focus only. Keep it flat: no gradients, glass blur, floating
+animations or small uppercase labels above headings.
 
 ## Running it locally
 
@@ -72,17 +75,19 @@ npm run build    # production build to build/
 Both `start` and `build` set `NODE_OPTIONS=--openssl-legacy-provider` in
 `package.json`'s scripts — required because this react-scripts/webpack
 version predates modern Node's default OpenSSL provider. Don't remove that
-flag without testing a build.
+flag without testing a build. Node 16 rejects that flag, so with Node 16 run
+`node_modules/.bin/react-scripts build` directly, as CI does.
 
-**Node/npm may not be preinstalled** on a fresh machine. The owner's
-machine runs Zorin OS (Ubuntu-based), so the install is
+**Node/npm may not be preinstalled** on a fresh machine. The owner
+uses a Mac and a Zorin OS machine. The Zorin one is Ubuntu-based, so the install there is
 `sudo apt install nodejs npm` — not `pacman`. That needs a real
 interactive terminal for the sudo password — it cannot be done from a
 sandboxed/non-interactive agent shell. Ask the human to run it if `node`/
 `npm` aren't found. Without sudo, a portable Node 16 (matching CI) also
-works: download `node-v16.20.2-linux-x64.tar.xz` from nodejs.org into a
+works: download `node-v16.20.2-linux-x64.tar.xz` (or `-darwin-arm64.tar.gz` on the Mac) from nodejs.org into a
 temp dir and put its `bin/` on `PATH`. If `npm install` rewrites
-`package-lock.json` as a side effect, revert it rather than committing it.
+`package-lock.json` as a side effect, revert it rather than committing it
+(`npm ci --legacy-peer-deps` leaves it alone).
 
 **`npm start`'s dev server can be unreliable when launched from an
 automated/sandboxed shell** — in that environment, backgrounding it (`&`,

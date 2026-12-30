@@ -1,125 +1,126 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-const NavWrapper = styled.nav`
+const Nav = styled.nav`
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 248, 243, 0.9);
-  backdrop-filter: saturate(180%) blur(8px);
-  -webkit-backdrop-filter: saturate(180%) blur(8px);
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  background: ${({ theme }) => theme.colors.background};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.line};
 `;
 
 const NavInner = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 980px;
+  gap: 1rem;
+  box-sizing: content-box;
+  max-width: 1080px;
+  height: 64px;
   margin: 0 auto;
   padding: 0 2rem;
-  height: 60px;
-  gap: 1rem;
 
-  @media (max-width: 768px) {
+  @media (max-width: 760px) {
     padding: 0 1.25rem;
   }
 `;
 
-const NavBrand = styled(Link)`
-  font-family: ${({ theme }) => theme.fonts.display};
-  font-style: italic;
-  font-size: 1.1rem;
+const Brand = styled(Link)`
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: ${({ theme }) => theme.colors.ink};
+  white-space: nowrap;
+`;
+
+const MenuButton = styled.button`
+  display: none;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: none;
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  border-radius: ${({ theme }) => theme.radius};
+  font: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.ink};
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
+  cursor: pointer;
+
+  @media (max-width: 760px) {
+    display: block;
+  }
 `;
 
 const NavList = styled.ul`
   display: flex;
+  gap: 1.75rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 0.3rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 
-  &::-webkit-scrollbar {
-    display: none;
+  @media (max-width: 760px) {
+    display: ${({ $open }) => ($open ? 'block' : 'none')};
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    background: ${({ theme }) => theme.colors.background};
+    border-bottom: 1px solid ${({ theme }) => theme.colors.line};
   }
 `;
 
-const NavItem = styled.li`
-  flex-shrink: 0;
-`;
-
-const navLinkStyle = `
-  font-family: 'Inter', sans-serif;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.5rem 0.65rem;
-  white-space: nowrap;
+const item = css`
   display: block;
-  position: relative;
-`;
-
-const NavAnchor = styled.a`
-  ${navLinkStyle}
-  color: ${({ theme }) => theme.colors.gray};
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: ${({ $active, theme }) => ($active ? theme.colors.accent : theme.colors.inkSoft)};
 
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
   }
 `;
 
-const NavRouteLink = styled(Link)`
-  ${navLinkStyle}
-  color: ${({ $isActive, theme }) => ($isActive ? theme.colors.accent : theme.colors.gray)};
-  font-weight: ${({ $isActive }) => ($isActive ? '600' : '500')};
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.accent};
-  }
-`;
+const NavAnchor = styled.a`${item}`;
+const NavRoute = styled(Link)`${item}`;
 
 const sections = [
-  { id: 'about', label: 'About' },
+  { id: 'leadership', label: 'Leadership' },
   { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
   { id: 'speaking', label: 'Speaking' },
-  { id: 'writing', label: 'Writing' },
-  { id: 'book', label: 'Book' },
-  { id: 'recognition', label: 'Recognition' },
 ];
 
 const Navbar = () => {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const base = pathname === '/' ? '' : '/';
 
   return (
-    <NavWrapper>
+    <Nav>
       <NavInner>
-        <NavBrand to="/">Imaya Kumar</NavBrand>
-        <NavList>
+        <Brand to="/" onClick={close}>Imaya Kumar</Brand>
+        <MenuButton type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
+        </MenuButton>
+        <NavList id="site-menu" $open={open}>
           {sections.map((s) => (
-            <NavItem key={s.id}>
-              <NavAnchor href={`${location.pathname === '/' ? '' : '/'}#${s.id}`}>
-                {s.label}
-              </NavAnchor>
-            </NavItem>
+            <li key={s.id}>
+              <NavAnchor href={`${base}#${s.id}`} onClick={close}>{s.label}</NavAnchor>
+            </li>
           ))}
-          <NavItem>
-            <NavRouteLink to="/resume" $isActive={location.pathname === '/resume'}>
-              Resume
-            </NavRouteLink>
-          </NavItem>
+          <li>
+            <NavRoute to="/resume" $active={pathname.startsWith('/resume')} onClick={close}>Résumé</NavRoute>
+          </li>
+          <li>
+            <NavAnchor href={`${base}#contact`} onClick={close}>Contact</NavAnchor>
+          </li>
         </NavList>
       </NavInner>
-    </NavWrapper>
+    </Nav>
   );
 };
 

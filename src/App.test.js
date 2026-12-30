@@ -4,6 +4,6 @@ import App from './App';
 
 test('renders site navigation brand', () => {
   render(<App />);
-  const brandLink = screen.getByRole('link', { name: /imaya kumar/i });
+  const brandLink = screen.getByRole('link', { name: 'Imaya Kumar' });
   expect(brandLink).toBeInTheDocument();
 });

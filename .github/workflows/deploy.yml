@@ -29,6 +29,10 @@ jobs:
         env:
           CI: false
 
+      # Lets GitHub Pages serve these routes directly instead of through 404.html
+      - name: Add route pages
+        run: cp build/index.html build/resume.html && cp build/index.html build/speaking.html
+
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
