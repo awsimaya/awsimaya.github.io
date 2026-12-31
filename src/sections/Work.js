@@ -54,16 +54,6 @@ const studies = [
     links: [],
   },
   {
-    title: 'AWS Observability Accelerators',
-    problem: 'Customers asked for an easier way to collect metrics, logs and traces from their container workloads.',
-    role: 'Architected and delivered ready-made Terraform and CDK modules, with dashboards and alerts included.',
-    result: '30,000+ customer deployments across 100+ organizations.',
-    links: [
-      { href: 'https://aws-observability.github.io/terraform-aws-observability-accelerator/', label: 'Terraform version' },
-      { href: 'https://aws-observability.github.io/cdk-aws-observability-accelerator/', label: 'CDK version' },
-    ],
-  },
-  {
     title: 'AWS Observability Maturity Model',
     problem: 'Teams monitor in silos with different tools, and most enterprises stall without knowing what to do next.',
     role: 'Led the design of a four-stage framework, from basic monitoring to AI-driven observability, that shows where a company stands and what to fix first.',
@@ -74,35 +64,48 @@ const studies = [
   },
   {
     title: 'AWS Observability Workshop',
-    role: 'Created a hands-on workshop by myself, then grew it to 75+ contributors on 3 continents.',
-    result: '60,000+ users and 5M+ page views, among the five most-used AWS workshops.',
+    role: 'Created a hands-on workshop by myself, then grew it to 120+ contributors. Available in English, Japanese and Korean.',
+    result: 'Influences $470M in revenue each year. 60,000+ users and 5M+ page views, among the five most-used AWS workshops.',
     links: [{ href: 'https://observability.workshop.aws/', label: 'Open the workshop' }],
   },
 ];
+
+const accelerators = {
+  title: 'AWS Observability Accelerators',
+  problem: 'Customers asked for an easier way to collect metrics, logs and traces from their container workloads.',
+  role: 'Architected and delivered ready-made Terraform and CDK modules, with dashboards and alerts included.',
+  result: '30,000+ customer deployments across 100+ organizations.',
+  links: [
+    { href: 'https://aws-observability.github.io/terraform-aws-observability-accelerator/', label: 'Terraform version' },
+    { href: 'https://aws-observability.github.io/cdk-aws-observability-accelerator/', label: 'CDK version' },
+  ],
+};
+
+const CaseStudy = ({ study }) => (
+  <Study>
+    <SubHeading>{study.title}</SubHeading>
+    <div>
+      <Parts>
+        {study.problem && <><dt>Problem</dt><dd>{study.problem}</dd></>}
+        <dt>My role</dt>
+        <dd>{study.role}</dd>
+        {study.customers && <><dt>Customers</dt><dd>{study.customers}</dd></>}
+        {study.result && <><dt>Result</dt><dd><strong>{study.result}</strong></dd></>}
+      </Parts>
+      {study.links.length > 0 && (
+        <LinkRow>
+          {study.links.map((l) => <TextLink key={l.href} href={l.href} {...external}>{l.label}</TextLink>)}
+        </LinkRow>
+      )}
+    </div>
+  </Study>
+);
 
 const Work = () => (
   <Section id="work">
     <Inner>
       <Heading>Work that scaled beyond my team</Heading>
-      {studies.map((s) => (
-        <Study key={s.title}>
-          <SubHeading>{s.title}</SubHeading>
-          <div>
-            <Parts>
-              {s.problem && <><dt>Problem</dt><dd>{s.problem}</dd></>}
-              <dt>My role</dt>
-              <dd>{s.role}</dd>
-              {s.customers && <><dt>Customers</dt><dd>{s.customers}</dd></>}
-              {s.result && <><dt>Result</dt><dd><strong>{s.result}</strong></dd></>}
-            </Parts>
-            {s.links.length > 0 && (
-              <LinkRow>
-                {s.links.map((l) => <TextLink key={l.href} href={l.href} {...external}>{l.label}</TextLink>)}
-              </LinkRow>
-            )}
-          </div>
-        </Study>
-      ))}
+      {studies.map((study) => <CaseStudy key={study.title} study={study} />)}
       <Study>
         <SubHeading>Launches and guides</SubHeading>
         <div>
@@ -117,6 +120,7 @@ const Work = () => (
           </LinkRow>
         </div>
       </Study>
+      <CaseStudy study={accelerators} />
     </Inner>
   </Section>
 );

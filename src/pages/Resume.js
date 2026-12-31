@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import styled, { createGlobalStyle } from 'styled-components';
 import { Button } from '../components/ui';
 import { email } from '../data/profile';
@@ -140,7 +141,7 @@ const jobs = [
     points: [
       ['AI observability', 'Lead customer success projects for large enterprises across industries: monitoring agentic AI workloads, and using AI for early detection, alerting and root cause analysis.'],
       ['Pipeline growth', 'Developed the team’s customer pipeline, increasing customer engagements by 400%.'],
-      ['Playbooks', 'Created the playbook that defines how the team operates, and a partner playbook for scaling delivery through AWS partners.'],
+      ['Playbooks', 'Created the team’s operating playbook, and a partner playbook for scaling delivery through AWS partners.'],
       ['Agentic delivery', 'Created an agentic AI assistant that helps scale project delivery, and the team’s content strategy.'],
     ],
   },
@@ -156,8 +157,8 @@ const jobs = [
     dates: '2018 – 2023',
     points: [
       ['Service launches', 'Core team member on 3 tier-1 launches (Amazon Managed Service for Prometheus, Amazon Managed Grafana, AWS Distro for OpenTelemetry) and 9 tier-2 launches. Owned technical strategy, beta programs and field enablement for services generating $200M+ in annual revenue.'],
+      ['Workshop', 'Created the AWS Observability Workshop, which influences $470M in revenue each year. Grew it from a solo effort to 120+ contributors, 60,000+ users and 5M+ page views, in English, Japanese and Korean.'],
       ['Accelerators', 'Architected and delivered Terraform and CDK accelerators for observability, used by 100+ organizations in 30,000+ customer environments.'],
-      ['Workshop', 'Created the AWS Observability Workshop and grew it from a solo effort to 75+ contributors, 60,000+ users and 5M+ page views.'],
     ],
   },
   {
@@ -179,8 +180,9 @@ const jobs = [
       ['Organization', 'Managed 5 senior architects and a software development manager with 20 developers, with dotted-line oversight of 33 more in QA, marketing technology and infrastructure.'],
       ['Budget', 'Reported to the CTO. Owned a $10M team budget and a $20M software licensing budget.'],
       ['Architecture', 'Led the architect team responsible for enterprise architecture strategy and design. Set up the Architecture Review Board process and a tool selection method that reduced technology footprint, cost and complexity.'],
-      ['Transformation', 'Restructured five technology teams and introduced Agile, CI/CD and code reviews, standardizing on Git and Azure DevOps. Mentored junior engineers into senior roles.'],
-      ['Integration', 'Rolled out a cloud-based messaging system that simplified integrations with university systems.'],
+      ['Marketing', 'Modernized marketing technology and lead generation systems, cutting lead qualification time by 25%.'],
+      ['Development', 'Modernized software development with Agile, CI/CD and code reviews, raising throughput by 20% and enabling in-place Learning Management System releases with zero downtime. Restructured five technology teams, standardized on Git and Azure DevOps, and mentored junior engineers into senior roles.'],
+      ['Integration', 'Rolled out a data warehouse, and cloud-based messaging that quickly connected 12+ university systems.'],
       ['Platforms', 'Led evaluation of and migration to Salesforce (CRM) and Five9 (telephony), replacing self-managed systems. Directed the design of AWS systems for student applications, payments and university partner integrations.'],
     ],
   },
@@ -214,80 +216,103 @@ const jobs = [
   },
 ];
 
-const Resume = () => (
-  <Page>
-    <PrintStyles />
-    <Bar className="no-print">
-      <Button as="button" type="button" onClick={() => window.print()}>Print or save as PDF</Button>
-    </Bar>
+// The phone number is added only while printing or saving as PDF, so it is not
+// on the public page. Kept in parts so simple scrapers don't match it here.
+const phone = ['813', '362', '2924'];
 
-    <h1>Imaya Kumar Jagannathan</h1>
-    <Headline>Solutions architecture leader for cloud and AI observability</Headline>
-    <Contact>
-      <span>Atlanta, GA</span>
-      <span>US Green Card holder</span>
-      <a href="tel:+18133622924">+1 (813) 362-2924</a>
-      <a href={`mailto:${email}`}>{email}</a>
-      <a href="https://linkedin.com/in/imaya">linkedin.com/in/imaya</a>
-      <a href="https://imayakumar.com">imayakumar.com</a>
-    </Contact>
+const usePrinting = () => {
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    // flushSync puts the number on the page before the browser captures it.
+    const start = () => flushSync(() => setPrinting(true));
+    const end = () => setPrinting(false);
+    window.addEventListener('beforeprint', start);
+    window.addEventListener('afterprint', end);
+    return () => {
+      window.removeEventListener('beforeprint', start);
+      window.removeEventListener('afterprint', end);
+    };
+  }, []);
+  return printing;
+};
 
-    <h2>Summary</h2>
-    <p>
-      Solutions architecture and engineering leader with 22+ years in technology, including AWS and Microsoft. Led a
-      worldwide specialist team at AWS supporting a $4.2B business, now leads agentic AI observability projects for
-      large enterprises, and before AWS ran a 26-person software
-      organization with a $10M budget. Known for turning specialist knowledge into tools and programs that scale: work
-      used by 60,000+ people and deployed in 30,000+ customer environments. Co-author of a book on resilient
-      architecture and a re:Invent speaker every year since 2018.
-    </p>
+const Resume = () => {
+  const printing = usePrinting();
+  return (
+    <Page>
+      <PrintStyles />
+      <Bar className="no-print">
+        <Button as="button" type="button" onClick={() => window.print()}>Print or save as PDF</Button>
+      </Bar>
 
-    <h2>Experience</h2>
-    {jobs.map((job) => (
-      <section key={job.title}>
-        <JobHead>
-          <div>
-            {job.company && <h3>{job.company}{job.place && `, ${job.place}`}</h3>}
-            <Title>{job.title}</Title>
-          </div>
-          <p>{job.dates}</p>
-        </JobHead>
-        {job.points.length > 0 && (
-          <ul>
-            {job.points.map(([label, text]) => (
-              <li key={text}>{label && <strong>{label}: </strong>}{text}</li>
-            ))}
-          </ul>
-        )}
-      </section>
-    ))}
+      <h1>Imaya Kumar Jagannathan</h1>
+      <Headline>Solutions architecture leader for cloud and AI observability</Headline>
+      <Contact>
+        <span>Atlanta, GA</span>
+        <span>US Green Card holder</span>
+        {printing && <a href={`tel:+1${phone.join('')}`}>+1 ({phone[0]}) {phone[1]}-{phone[2]}</a>}
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href="https://linkedin.com/in/imaya">linkedin.com/in/imaya</a>
+        <a href="https://imayakumar.com">imayakumar.com</a>
+      </Contact>
 
-    <h2>Skills</h2>
-    <p><strong>Leadership:</strong> solutions architecture, operating models, technical strategy, go-to-market, executive engagement, budgets</p>
-    <p><strong>Cloud and platforms:</strong> AWS, Azure, Kubernetes, Docker, Amazon EKS and ECS, Lambda, Terraform, AWS CDK, CI/CD</p>
-    <p><strong>Observability and data:</strong> OpenTelemetry, Prometheus, Grafana, CloudWatch, X-Ray, SQL Server, Oracle, Amazon RDS</p>
-    <p><strong>AI:</strong> agentic observability, monitoring AI agents, AI-assisted detection and root cause analysis</p>
-    <p><strong>Languages:</strong> Python, C#, JavaScript, SQL</p>
+      <h2>Summary</h2>
+      <p>
+        Solutions architecture and engineering leader with 22+ years in technology, including AWS and Microsoft. Led a
+        worldwide specialist team at AWS supporting a $4.2B business, now leads agentic AI observability projects for
+        large enterprises, and before AWS ran a 26-person software
+        organization with a $10M budget. Known for turning specialist knowledge into tools and programs that scale: work
+        used by 60,000+ people and deployed in 30,000+ customer environments. Co-author of a book on resilient
+        architecture and a re:Invent speaker every year since 2018.
+      </p>
 
-    <h2>Speaking and writing</h2>
-    <ul>
-      <li>Co-author, <em>Building Resilient Architectures on AWS</em>, and author of 45+ posts on official AWS blogs</li>
-      <li>Speaker at AWS re:Invent (2018–2026), KubeCon, AWS Summits, RenderATL and SLOconf</li>
-      <li>Creator and host of the AWS Cloud Operations Show, a livestream held every two weeks, with 25,000+ views</li>
-    </ul>
+      <h2>Experience</h2>
+      {jobs.map((job) => (
+        <section key={job.title}>
+          <JobHead>
+            <div>
+              {job.company && <h3>{job.company}{job.place && `, ${job.place}`}</h3>}
+              <Title>{job.title}</Title>
+            </div>
+            <p>{job.dates}</p>
+          </JobHead>
+          {job.points.length > 0 && (
+            <ul>
+              {job.points.map(([label, text]) => (
+                <li key={text}>{label && <strong>{label}: </strong>}{text}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
 
-    <h2>Awards</h2>
-    <ul>
-      <li>AWS Inspiration Award for mentoring architects (2023); Top Resolver (2021, 2022); 25+ accolades from AWS leaders</li>
-      <li>Microsoft “Big Team” Global Award from Steve Ballmer (2009); CPE Champion customer satisfaction award (2008, 2011)</li>
-      <li>Bill Gates “Think Week”: innovation paper on smart television advertising, recognized by Bill Gates</li>
-    </ul>
+      <h2>Skills</h2>
+      <p><strong>Leadership:</strong> solutions architecture, operating models, technical strategy, go-to-market, executive engagement, budgets</p>
+      <p><strong>Cloud and platforms:</strong> AWS, Azure, Kubernetes, Docker, Amazon EKS and ECS, Lambda, Terraform, AWS CDK, CI/CD</p>
+      <p><strong>Observability and data:</strong> OpenTelemetry, Prometheus, Grafana, CloudWatch, X-Ray, SQL Server, Oracle, Amazon RDS</p>
+      <p><strong>AI:</strong> agentic observability, monitoring AI agents, AI-assisted detection and root cause analysis</p>
+      <p><strong>Languages:</strong> Python, C#, JavaScript, SQL</p>
 
-    <h2>Certification and education</h2>
-    <p>AWS Certified AI Practitioner (current)</p>
-    <p>Bachelor of Information Technology, University of Madras, 2002</p>
-    <p>Diploma in Information Technology, Government Polytechnic College, Krishnagiri, 1999</p>
-  </Page>
-);
+      <h2>Speaking and writing</h2>
+      <ul>
+        <li>Co-author, <em>Building Resilient Architectures on AWS</em>, and author of 45+ posts on official AWS blogs</li>
+        <li>Speaker at AWS re:Invent (2018–2026), KubeCon, AWS Summits, RenderATL and SLOconf</li>
+        <li>Creator and host of the AWS Cloud Operations Show, a livestream held every two weeks, with 25,000+ views</li>
+      </ul>
+
+      <h2>Awards</h2>
+      <ul>
+        <li>AWS Inspiration Award for mentoring architects (2023); Top Resolver (2021, 2022); 25+ accolades from AWS leaders</li>
+        <li>Microsoft “Big Team” Global Award from Steve Ballmer (2009); CPE Champion customer satisfaction award (2008, 2011)</li>
+        <li>Bill Gates “Think Week”: innovation paper on smart television advertising, recognized by Bill Gates</li>
+      </ul>
+
+      <h2>Certification and education</h2>
+      <p>AWS Certified AI Practitioner (current)</p>
+      <p>Bachelor of Information Technology, University of Madras, 2002</p>
+      <p>Diploma in Information Technology, Government Polytechnic College, Krishnagiri, 1999</p>
+    </Page>
+  );
+};
 
 export default Resume;

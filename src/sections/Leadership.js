@@ -12,6 +12,18 @@ const Columns = styled.div`
   }
 `;
 
+const Changes = styled.ul`
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: 60ch;
+  line-height: 1.55;
+  color: ${({ theme }) => theme.colors.inkSoft};
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+`;
+
 const Leadership = () => (
   <Section id="leadership" $band>
     <Inner>
@@ -43,15 +55,15 @@ const Leadership = () => (
             As Director of Software Engineering, I managed 5 senior architects and a development manager with 20
             developers. QA, marketing technology and infrastructure, another 33 people, had a dotted line to me.
           </Text>
-          <Text>
-            The architects were responsible for enterprise architecture design. I led that team and set up the
-            Architecture Review Board process.
-          </Text>
-          <Text>
-            I reorganized five technology teams, moved them to Agile and DevOps, and led the switch from a
-            self-managed CRM to Salesforce, reporting progress up to the CEO. I also rolled out a cloud-based
-            messaging system that simplified integrations with university systems.
-          </Text>
+          <Text>What changed while I was there:</Text>
+          <Changes>
+            <li>Set up the Architecture Review Board, and led the architects responsible for enterprise architecture</li>
+            <li>Reorganized five technology teams and moved them to Agile and DevOps, which raised throughput by 20% and allowed Learning Management System releases with zero downtime</li>
+            <li>Rolled out cloud-based messaging systems that quickly connected 12+ university systems</li>
+            <li>Implemented a data warehouse</li>
+            <li>Modernized marketing technology and lead generation systems, cutting lead qualification time by 25%</li>
+            <li>Led the switch from a self-managed CRM to Salesforce, reporting progress up to the CEO</li>
+          </Changes>
         </div>
       </Columns>
     </Inner>

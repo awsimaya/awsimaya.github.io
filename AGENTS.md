@@ -17,7 +17,8 @@ leader for cloud and AI observability**.
   ids `about`, `recognition` and `book` keep old links working.
 - `/speaking` — every talk, webinar, AWS blog post, article and video.
 - `/resume` — printable resume. **Must print to two US Letter pages**; check
-  after any content change.
+  after any content change. The phone number appears only when
+  printing or saving as PDF; don't add it to any page.
 
 Content rules:
 1. The home page shows a selection. The full lists live on `/speaking`; don't
@@ -40,7 +41,7 @@ Content rules:
   below), `react-router-dom` v6, `styled-components` v6, `react-ga4` for
   pageview tracking, FontAwesome for icons.
 - No test suite beyond the CRA default (`src/App.test.js` just checks the
-  nav brand renders).
+  nav's Home link renders).
 
 ## Structure
 

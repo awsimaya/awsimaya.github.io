@@ -29,6 +29,6 @@ a:focus-visible, button:focus-visible {
   scroll-margin-top: 64px;
 }
 
-#about, #recognition, #writing, #book {
+#about, #recognition, #book {
   scroll-margin-top: 96px;
 }

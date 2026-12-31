@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled, { css } from 'styled-components';
 
@@ -77,6 +77,12 @@ const item = css`
   font-size: 0.95rem;
   font-weight: 500;
   color: ${({ $active, theme }) => ($active ? theme.colors.accent : theme.colors.inkSoft)};
+  box-shadow: ${({ $active, theme }) => ($active ? `inset 0 -2px ${theme.colors.accent}` : 'none')};
+
+  @media (max-width: 760px) {
+    box-shadow: none;
+    font-weight: ${({ $active }) => ($active ? 700 : 500)};
+  }
 
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
@@ -94,30 +100,84 @@ const sections = [
   { id: 'writing', label: 'Writing' },
 ];
 
+// Id of the home page section being read: the last one whose top has passed a
+// line a third of the way down the window. The footer is too short to reach
+// that line, so the bottom of the page counts as contact.
+const findCurrent = () => {
+  const { scrollHeight } = document.documentElement;
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= scrollHeight - 2) {
+    // In a tall window, a link to a late section also stops at the bottom.
+    const linked = sections.find(({ id }) => `#${id}` === window.location.hash);
+    const el = linked && document.getElementById(linked.id);
+    return el && el.getBoundingClientRect().top >= 0 ? linked.id : 'contact';
+  }
+  const line = window.innerHeight / 3;
+  return sections.reduce((current, { id }) => {
+    const el = document.getElementById(id);
+    return el && el.getBoundingClientRect().top <= line ? id : current;
+  }, null);
+};
+
+const useCurrentSection = (pathname) => {
+  const [current, setCurrent] = useState(null);
+  useEffect(() => {
+    if (pathname !== '/') {
+      setCurrent(null);
+      return undefined;
+    }
+    let frame = null;
+    const update = () => {
+      frame = null;
+      setCurrent(findCurrent());
+    };
+    const schedule = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+  return current;
+};
+
 const Navbar = () => {
   const { pathname } = useLocation();
+  const current = useCurrentSection(pathname);
+  const active = (id) => ({ $active: current === id, 'aria-current': current === id ? 'location' : undefined });
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  // Already on the home page, the link alone would not scroll back up.
+  const goHome = () => {
+    close();
+    window.scrollTo(0, 0);
+  };
   const base = pathname === '/' ? '' : '/';
 
   return (
     <Nav>
       <NavInner>
-        <Brand to="/" onClick={close}>Imaya Kumar</Brand>
+        <Brand to="/" onClick={goHome}>Home</Brand>
         <MenuButton type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </MenuButton>
         <NavList id="site-menu" $open={open}>
           {sections.map((s) => (
             <li key={s.id}>
-              <NavAnchor href={`${base}#${s.id}`} onClick={close}>{s.label}</NavAnchor>
+              <NavAnchor href={`${base}#${s.id}`} {...active(s.id)} onClick={close}>{s.label}</NavAnchor>
             </li>
           ))}
           <li>
             <NavRoute to="/resume" $active={pathname.startsWith('/resume')} onClick={close}>Résumé</NavRoute>
           </li>
           <li>
-            <NavAnchor href={`${base}#contact`} onClick={close}>Contact</NavAnchor>
+            <NavAnchor href={`${base}#contact`} {...active('contact')} onClick={close}>Contact</NavAnchor>
           </li>
         </NavList>
       </NavInner>
