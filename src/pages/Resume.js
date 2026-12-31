@@ -177,13 +177,14 @@ const jobs = [
     title: 'Director of Software Engineering',
     dates: '2015 – 2018',
     points: [
-      ['Organization', 'Managed 5 senior architects and a software development manager with 20 developers, with dotted-line oversight of 33 more in QA, marketing technology and infrastructure.'],
+      ['Organization', 'Managed 5 senior architects and a software development manager with 20 developers, with dotted-line oversight of 33 more in QA, marketing technology and infrastructure. Hired 10+ people and promoted 7.'],
       ['Budget', 'Reported to the CTO. Owned a $10M team budget and a $20M software licensing budget.'],
       ['Architecture', 'Led the architect team responsible for enterprise architecture strategy and design. Set up the Architecture Review Board process and a tool selection method that reduced technology footprint, cost and complexity.'],
       ['Marketing', 'Modernized marketing technology and lead generation systems, cutting lead qualification time by 25%.'],
-      ['Development', 'Modernized software development with Agile, CI/CD and code reviews, raising throughput by 20% and enabling in-place Learning Management System releases with zero downtime. Restructured five technology teams, standardized on Git and Azure DevOps, and mentored junior engineers into senior roles.'],
-      ['Integration', 'Rolled out a data warehouse, and cloud-based messaging that quickly connected 12+ university systems.'],
-      ['Platforms', 'Led evaluation of and migration to Salesforce (CRM) and Five9 (telephony), replacing self-managed systems. Directed the design of AWS systems for student applications, payments and university partner integrations.'],
+      ['Development', 'Modernized software development with Agile, CI/CD and code reviews, raising throughput by 20% and enabling in-place Learning Management System releases with zero downtime. Restructured five technology teams.'],
+      ['Integration', 'Rolled out cloud-based messaging systems that quickly connected 12+ university systems.'],
+      ['Customer service', 'Helped move on-premises telephony to a cloud-based system (Five9), raising uptime from 95% to 99.9%. Led the evaluation and deployment of call analytics to improve customer service quality and performance.'],
+      ['Platforms', 'Led the evaluation of and migration to Salesforce (CRM), and directed the design of AWS systems for student applications, payments and university partner integrations.'],
     ],
   },
   {
@@ -193,7 +194,7 @@ const jobs = [
     dates: '2014 – 2015',
     points: [
       [null, 'Architected and built a web and mobile healthcare product on Azure that automated doctor office visits, raising productivity 60% and cutting travel costs 25%.'],
-      [null, 'Worked with the ServiceNow product team on self-service provisioning for AWS, Azure and Rackspace, later adopted as native platform features.'],
+      [null, 'Worked with ServiceNow on self-service provisioning for AWS, Azure and Rackspace, later adopted as native features.'],
     ],
   },
   {
@@ -204,15 +205,16 @@ const jobs = [
     points: [
       ['Early-adopter programs', 'Managed 3 global programs for pre-release Windows Server, SQL Server and SharePoint across 15 countries and 150+ enterprise customers, coordinating teams of 18–20.'],
       ['Exchange migration', 'Lead developer for a 650,000-mailbox migration over 18 months, the largest in Microsoft history. The third-party vendor built my tooling into its product.'],
-      ['AT&T television', 'Designed Mediaroom deployment architecture across 6 US cities for 500,000+ subscribers. Automation cut deployment errors 45% and timelines 60%.'],
-      ['Data and advisory', 'Managed early Hadoop and big data initiatives, and led 7+ application compatibility and virtualization projects for US enterprises.'],
+      ['Windows 7', 'Led modernization of 50,000+ devices and 5,000+ apps for large retail, telecom and technology companies.'],
+      ['Mediaroom television', 'Led deployments in 15+ US and Mexican cities, including the architecture for AT&T’s 500,000+ subscribers. Automation cut deployment errors 45% and timelines 60%.'],
+      ['Big data', 'Managed early Hadoop and big data initiatives for US enterprises.'],
     ],
   },
   {
     company: 'Hewlett Packard and Virtusa',
     title: 'Software Engineer',
     dates: '2002 – 2006',
-    points: [[null, 'Developed enterprise applications and systems integrations.']],
+    points: [[null, 'Lead developer on several projects, building enterprise applications and systems integrations.']],
   },
 ];
 
@@ -291,7 +293,7 @@ const Resume = () => {
       <p><strong>Cloud and platforms:</strong> AWS, Azure, Kubernetes, Docker, Amazon EKS and ECS, Lambda, Terraform, AWS CDK, CI/CD</p>
       <p><strong>Observability and data:</strong> OpenTelemetry, Prometheus, Grafana, CloudWatch, X-Ray, SQL Server, Oracle, Amazon RDS</p>
       <p><strong>AI:</strong> agentic observability, monitoring AI agents, AI-assisted detection and root cause analysis</p>
-      <p><strong>Languages:</strong> Python, C#, JavaScript, SQL</p>
+      <p><strong>Languages and tools:</strong> Python, C#, JavaScript, SQL, Git, Azure DevOps</p>
 
       <h2>Speaking and writing</h2>
       <ul>

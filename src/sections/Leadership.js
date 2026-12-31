@@ -54,13 +54,15 @@ const Leadership = () => (
           <Text>
             As Director of Software Engineering, I managed 5 senior architects and a development manager with 20
             developers. QA, marketing technology and infrastructure, another 33 people, had a dotted line to me.
+            I hired 10+ people and promoted 7.
           </Text>
           <Text>What changed while I was there:</Text>
           <Changes>
             <li>Set up the Architecture Review Board, and led the architects responsible for enterprise architecture</li>
             <li>Reorganized five technology teams and moved them to Agile and DevOps, which raised throughput by 20% and allowed Learning Management System releases with zero downtime</li>
             <li>Rolled out cloud-based messaging systems that quickly connected 12+ university systems</li>
-            <li>Implemented a data warehouse</li>
+            <li>Helped move on-premises telephony to a cloud-based system, raising uptime from 95% to 99.9%</li>
+            <li>Led the evaluation and deployment of call analytics to improve customer service quality and performance</li>
             <li>Modernized marketing technology and lead generation systems, cutting lead qualification time by 25%</li>
             <li>Led the switch from a self-managed CRM to Salesforce, reporting progress up to the CEO</li>
           </Changes>
