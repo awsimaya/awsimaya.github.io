@@ -44,8 +44,13 @@ const Leadership = () => (
             developers. QA, marketing technology and infrastructure, another 33 people, had a dotted line to me.
           </Text>
           <Text>
+            The architects were responsible for enterprise architecture design. I led that team and set up the
+            Architecture Review Board process.
+          </Text>
+          <Text>
             I reorganized five technology teams, moved them to Agile and DevOps, and led the switch from a
-            self-managed CRM to Salesforce, reporting progress up to the CEO.
+            self-managed CRM to Salesforce, reporting progress up to the CEO. I also rolled out a cloud-based
+            messaging system that simplified integrations with university systems.
           </Text>
         </div>
       </Columns>

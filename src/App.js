@@ -12,7 +12,7 @@ import AllTalks from './pages/AllTalks';
 const NAME = 'Imaya Kumar Jagannathan';
 const titles = {
   '/resume': `Résumé | ${NAME}`,
-  '/speaking': `Talks and articles | ${NAME}`,
+  '/speaking': `Talks and writing | ${NAME}`,
 };
 
 function ScrollToTopOrHash() {

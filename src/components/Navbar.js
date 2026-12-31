@@ -91,6 +91,7 @@ const sections = [
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'speaking', label: 'Speaking' },
+  { id: 'writing', label: 'Writing' },
 ];
 
 const Navbar = () => {

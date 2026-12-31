@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import CompactList from '../components/CompactList';
 import { Heading, Inner, LinkRow, Section, SubHeading, Text, TextLink, external } from '../components/ui';
-import { bookUrl } from '../data/profile';
 import { engagements, showUrl } from '../data/talks';
 
 const Featured = styled.div`
@@ -60,34 +59,8 @@ const Card = styled.a`
   }
 `;
 
-const Pair = styled.div`
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem 4rem;
-  margin-top: 4rem;
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    margin-top: 3rem;
-  }
-`;
-
-const Book = styled.div`
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 1.75rem;
-  align-items: start;
-
-  img {
-    display: block;
-    width: 100%;
-    border-radius: 3px;
-  }
-
-  @media (max-width: 480px) {
-    grid-template-columns: 90px 1fr;
-    gap: 1.1rem;
-  }
+const Show = styled.div`
+  margin-top: 3.5rem;
 `;
 
 // Picked by a piece of each talk's link. Featured talks also need a thumbnail
@@ -113,28 +86,14 @@ const Speaking = () => (
       </Featured>
       <CompactList items={selected} />
       <LinkRow>
-        <TextLink as={Link} to="/speaking">See all talks, webinars and articles</TextLink>
+        <TextLink as={Link} to="/speaking">See all talks and webinars</TextLink>
       </LinkRow>
 
-      {/* ids keep old #writing and #book links working */}
-      <Pair id="writing">
-        <Book id="book">
-          <a href={bookUrl} {...external}><img src="/images/book-cover.jpg" alt="Cover of Building Resilient Architectures on AWS" /></a>
-          <div>
-            <SubHeading>Building Resilient Architectures on AWS</SubHeading>
-            <Text>
-              I co-wrote this 15-chapter guide to designing systems that survive failure, from auto scaling to chaos
-              engineering and disaster recovery.
-            </Text>
-            <LinkRow><TextLink href={bookUrl} {...external}>View on Amazon</TextLink></LinkRow>
-          </div>
-        </Book>
-        <div>
-          <SubHeading>AWS Cloud Operations Show</SubHeading>
-          <Text>I created and host this livestream with senior AWS technical leaders, every two weeks.</Text>
-          <LinkRow><TextLink href={showUrl} {...external}>Watch episodes</TextLink></LinkRow>
-        </div>
-      </Pair>
+      <Show>
+        <SubHeading>AWS Cloud Operations Show</SubHeading>
+        <Text>I created and host this livestream with senior AWS technical leaders, every two weeks.</Text>
+        <LinkRow><TextLink href={showUrl} {...external}>Watch episodes</TextLink></LinkRow>
+      </Show>
     </Inner>
   </Section>
 );

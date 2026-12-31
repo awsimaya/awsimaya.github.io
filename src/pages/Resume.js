@@ -177,9 +177,10 @@ const jobs = [
     dates: '2015 – 2018',
     points: [
       ['Organization', 'Managed 5 senior architects and a software development manager with 20 developers, with dotted-line oversight of 33 more in QA, marketing technology and infrastructure.'],
-      ['Budget', 'Owned a $10M team budget and a $20M software licensing budget.'],
-      ['Strategy', 'Reported to the CTO. Set enterprise architecture strategy and a tool selection method that reduced the technology footprint, cost and complexity.'],
+      ['Budget', 'Reported to the CTO. Owned a $10M team budget and a $20M software licensing budget.'],
+      ['Architecture', 'Led the architect team responsible for enterprise architecture strategy and design. Set up the Architecture Review Board process and a tool selection method that reduced technology footprint, cost and complexity.'],
       ['Transformation', 'Restructured five technology teams and introduced Agile, CI/CD and code reviews, standardizing on Git and Azure DevOps. Mentored junior engineers into senior roles.'],
+      ['Integration', 'Rolled out a cloud-based messaging system that simplified integrations with university systems.'],
       ['Platforms', 'Led evaluation of and migration to Salesforce (CRM) and Five9 (telephony), replacing self-managed systems. Directed the design of AWS systems for student applications, payments and university partner integrations.'],
     ],
   },
@@ -270,15 +271,15 @@ const Resume = () => (
 
     <h2>Speaking and writing</h2>
     <ul>
-      <li>Co-author, <em>Building Resilient Architectures on AWS</em>, and author of 70+ articles on official AWS blogs</li>
+      <li>Co-author, <em>Building Resilient Architectures on AWS</em>, and author of 45+ posts on official AWS blogs</li>
       <li>Speaker at AWS re:Invent (2018–2026), KubeCon, AWS Summits, RenderATL and SLOconf</li>
       <li>Creator and host of the AWS Cloud Operations Show, a livestream held every two weeks, with 25,000+ views</li>
     </ul>
 
     <h2>Awards</h2>
     <ul>
-      <li>AWS Inspiration Award for mentoring architects worldwide (2023); AWS Top Resolver (2021, 2022); 25+ accolades from AWS leaders</li>
-      <li>Microsoft “Big Team” Global Award from Steve Ballmer (2009); CPE Champion Award for customer satisfaction (2008, 2011)</li>
+      <li>AWS Inspiration Award for mentoring architects (2023); Top Resolver (2021, 2022); 25+ accolades from AWS leaders</li>
+      <li>Microsoft “Big Team” Global Award from Steve Ballmer (2009); CPE Champion customer satisfaction award (2008, 2011)</li>
       <li>Bill Gates “Think Week”: innovation paper on smart television advertising, recognized by Bill Gates</li>
     </ul>
 

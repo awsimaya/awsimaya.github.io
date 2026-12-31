@@ -11,10 +11,11 @@ leader for cloud and AI observability**.
 
 - `/` — Hero (with an at-a-glance row) → Leadership → Work (case studies) →
   Experience (career drawn as a trace timeline, then top awards) → Speaking
-  (selected talks, book, show) → contact footer. Nav anchors:
-  `#leadership`, `#work`, `#experience`, `#speaking`, `#contact`. The ids
-  `about`, `recognition`, `writing` and `book` keep old links working.
-- `/speaking` — every talk, webinar, article and video.
+  (selected talks, show) → Writing (selected AWS blog posts, book) → contact
+  footer. Nav anchors:
+  `#leadership`, `#work`, `#experience`, `#speaking`, `#writing`, `#contact`. The
+  ids `about`, `recognition` and `book` keep old links working.
+- `/speaking` — every talk, webinar, AWS blog post, article and video.
 - `/resume` — printable resume. **Must print to two US Letter pages**; check
   after any content change.
 
@@ -50,6 +51,8 @@ Content rules:
 - `src/data/talks.js` — all talks, webinars, articles and videos, newest
   first. Home page picks are at the top of `src/sections/Speaking.js`;
   featured talks need a thumbnail at `public/images/talks/<YouTube id>.jpg`.
+- `src/data/blogs.js` — AWS blog posts, newest first. Home page picks are at the
+  top of `src/sections/Writing.js`.
 - `src/data/profile.js` — email, LinkedIn and book links.
 - `src/components/` — `Navbar`, `Footer` (contact), `CompactList` (links
   grouped by year), `ui.js` (shared section, heading, text, link, button).
